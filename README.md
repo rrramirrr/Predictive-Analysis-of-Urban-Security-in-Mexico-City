@@ -96,52 +96,85 @@ Desarrollar un sistema de predicción espacio-temporal del riesgo delictivo en l
 ## Estructura del Repositorio
 
 ```
-AnalisisPredictivo/
+Predictive-Analysis-of-Urban-Security-in-Mexico-City/
 │
-├── README.md                          # Este archivo
-├── REPORTE_TECNICO.md                 # Documentación técnica completa
+├── README.md                              # Este archivo
 ├── .gitignore
 │
-├── EDA_Robos_Transuentes.ipynb        # Análisis Exploratorio de Datos
+├── 1. EDA/                                # Etapa 1: Análisis Exploratorio
+│   └── EDA_Robos_Transuentes.ipynb        # ⚠️ Gitignored (86 MB, limpiar outputs)
 │
-├── Evidencia1_Clustering/             # Etapa 2: Clustering Geoespacial
-│   ├── Evidencia_1_Clustering.ipynb   # Notebook principal
-│   ├── functionsClustering.py         # Librería de funciones reutilizables
-│   ├── data/                          # Datos de entrada (GeoJSONs, CSVs)
-│   │   └── gdf/                       # Capas geoespaciales (cuadrantes, bares)
+├── 2. Clustering/                         # Etapa 2: Clustering Geoespacial
+│   ├── Evidencia_1_Clustering.ipynb       # Notebook principal
+│   ├── functionsClustering.py             # Librería de funciones (2,277 líneas)
+│   ├── limite-de-las-alcaldias.json       # Polígonos 16 alcaldías CDMX
+│   ├── data/
+│   │   ├── carpetasFGJ_acumulado_2025_01.csv  # ⚠️ Gitignored (~534 MB)
+│   │   ├── cuadrantes_ssc.csv             # Tabla de cuadrantes policiales
+│   │   ├── delitos_cdmx_sample_final.csv  # Muestra 1% para desarrollo
+│   │   ├── delitos_cdmx_train_test_full.csv   # Dataset completo con features
+│   │   └── gdf/
+│   │       ├── bares.geojson              # ~1,098 bares DENUE (clase 7224)
+│   │       ├── cuadrantes.geojson         # 847 cuadrantes SSC (WGS84)
+│   │       └── cuadrantes_metros.geojson  # Cuadrantes en metros (AEQD)
 │   └── results/
-│       └── geo_clustering/            # Gráficas de evaluación del clustering
+│       ├── geo_clustering/                # Gráficas de evaluación (Silhouette, DBI, CH)
+│       ├── geo_kmeans_final_centroids.csv # Centroides finales (12 clusters × 8 features)
+│       └── geo_kmeans_final_model.joblib  # Modelo K-Means serializado
 │
-├── Evidencia1_Predicciones/           # Etapa 3: Modelos Predictivos
-│   ├── Evidencia3_SeriePredictiva.ipynb      # Feature engineering + Prophet
-│   ├── Evidencia3_SeriePredictiva_p2.ipynb   # Entrenamiento XGBoost + evaluación
-│   ├── myUtils.py                            # Utilidades: preprocesamiento, métricas, viz
-│   └── data/                                 # Datasets procesados
+├── 3. Predicciones/                       # Etapa 3: Modelos Predictivos
+│   ├── Evidencia3_SeriePredictiva.ipynb   # Feature engineering + Prophet
+│   ├── Evidencia3_SeriePredictiva_p2.ipynb # Entrenamiento XGBoost + evaluación
+│   ├── myUtils.py                         # Utilidades: preprocesamiento, métricas, viz
+│   ├── data/
+│   │   ├── delitos_cdmx_train_test_full.csv   # Dataset final con features
+│   │   ├── geo_kmeans_final_centroids.csv
+│   │   ├── geo_kmeans_final_model.joblib
+│   │   └── Respaldo solo transeunte/      # Versión solo robos a transeúnte
+│   ├── exports_xgb_full/
+│   │   ├── scores_xgb_por_celda.csv       # ⚠️ Gitignored (~1.1 GB)
+│   │   ├── xgb_predicciones_2016_2026.csv # Predicciones 2016–2026
+│   │   ├── xgb_predicciones_2016_2026.joblib
+│   │   └── cells_geom_latlon.csv          # Geometría celdas H3 con lat/lon
+│   └── results/
+│       └── features_temporal_series/
+│           ├── feat_temp_serie__N3_Dds_v1.joblib    # ⚠️ Gitignored (~212 MB)
+│           ├── counts_D_split_temp_serie__N3_Dds_v1.joblib
+│           └── df_cell_temp_serie__N3_D_v1.joblib   # Series diarias por celda
 │
-└── RetoThales/                        # Etapa 4: Dashboard interactivo
-    ├── app_streamlit.py               # Aplicación Streamlit (dashboard completo)
-    ├── data_reducido.csv              # Dataset limpio (149,451 registros × 16 cols)
-    ├── df_points.csv                  # Robos dentro de radio 500m de bares (688 puntos)
-    ├── EDA_Robos_Transuentes.ipynb    # Versión local del EDA
-    ├── icons/                         # Logos e imágenes del dashboard
-    └── RetoThales/                    # Datos y artefactos del modelo
-        ├── cuadrantes.geojson         # 847 cuadrantes policiales SSC
-        ├── limite-de-las-alcaldas.json # 16 alcaldías CDMX
-        ├── zonas_bares.geojson        # 9 zonas de alta concentración nocturna
-        ├── colonias-cdmx.json         # Colonias CDMX (GeoJSON)
+└── 4. Dashboard/                          # Etapa 4: Dashboard Interactivo
+    ├── app_streamlit.py                   # Aplicación Streamlit (2,643 líneas)
+    ├── data_reducido.csv                  # Dataset limpio (149,451 registros × 16 cols)
+    ├── df_points.csv                      # Robos en radio 500m de bares (688 puntos)
+    ├── EDA_Robos_Transuentes.ipynb        # ⚠️ Gitignored (88 MB, limpiar outputs)
+    ├── icons/                             # Logos: Tec, Thales, FGJ, perfil
+    └── RetoThales/                        # Datos y artefactos del modelo
+        ├── cuadrantes.geojson             # 847 cuadrantes policiales SSC
+        ├── limite-de-las-alcaldas.json    # 16 alcaldías CDMX
+        ├── zonas_bares.geojson            # 9 zonas de alta concentración nocturna
+        ├── colonias-cdmx.json             # Colonias CDMX
+        ├── catlogo-de-colonias.json       # Catálogo de colonias
+        ├── carpetasFGJ_acumulado_2025_01.csv  # ⚠️ Gitignored (~534 MB)
+        ├── carpetasFGJ_reducido_50.csv    # ⚠️ Gitignored (~267 MB)
         └── data/
-            ├── geo_kmeans_final_centroids.csv   # Centroides K-Means (12 clusters)
-            ├── geo_kmeans_final_model.joblib    # Modelo K-Means serializado
-            ├── delitos_cdmx_train_test_full.csv # Dataset final con features (43 MB)
-            ├── x_seguridad_cdmx_colecta_*.csv   # Tweets seguridad CDMX
+            ├── delitos_cdmx_train_test_full.csv   # Dataset con features completo
+            ├── delitos_cdmx_sample_final_5percent.csv  # Muestra 5% (53 MB)
+            ├── geo_kmeans_final_centroids.csv     # Centroides K-Means
+            ├── geo_kmeans_final_model.joblib      # Modelo K-Means
+            ├── x_seguridad_cdmx_colecta_*.csv     # Tweets seguridad CDMX (oct 2025)
             └── xgboost/
-                ├── xgb_model_booster.joblib     # Modelo XGBoost entrenado
-                ├── scores_xgb_all.csv           # ⚠️ Gitignored (~1.1 GB)
-                ├── cell_coordinates.csv         # Coordenadas 134K celdas H3
-                ├── cell_h3_centroids.csv        # Centroides hexagonales H3
-                ├── cell_clusters.csv            # Mapeo celda → cluster
-                ├── delitos_historicos.csv       # Histórico para visualización
-                └── readme.txt                   # Documentación de artefactos
+                ├── xgb_model_booster.joblib       # Modelo XGBoost entrenado
+                ├── scores_xgb_all.csv             # ⚠️ Gitignored (~1.1 GB)
+                ├── cell_coordinates.csv           # Coordenadas ~134K celdas H3
+                ├── cell_h3_centroids.csv          # Centroides hexagonales H3
+                ├── cell_clusters.csv              # Mapeo celda → cluster
+                ├── delitos_historicos.csv         # Histórico para visualización (56 MB)
+                ├── readme.txt                     # Documentación de artefactos
+                └── exports_xgb_full/
+                    ├── scores_xgb_por_celda.csv   # ⚠️ Gitignored (~1.1 GB)
+                    ├── xgb_predicciones_2016_2026.csv
+                    ├── xgb_predicciones_2016_2026.joblib
+                    └── cells_geom_latlon.csv
 ```
 
 > **Nota:** Los archivos marcados con ⚠️ están excluidos del repositorio por tamaño (>100 MB). Ver sección [Datos no incluidos](#datos-no-incluidos).
@@ -213,8 +246,8 @@ Persistencia               joblib · scipy.sparse
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/<tu-usuario>/AnalisisPredictivo.git
-cd AnalisisPredictivo
+git clone https://github.com/rrramirrr/Predictive-Analysis-of-Urban-Security-in-Mexico-City.git
+cd Predictive-Analysis-of-Urban-Security-in-Mexico-City
 
 # 2. Crear entorno virtual
 python -m venv venv
@@ -226,11 +259,11 @@ pip install streamlit pandas numpy geopandas folium streamlit-folium \
             altair pydeck shapely scikit-learn xgboost prophet joblib h3
 
 # 4. Correr el dashboard
-cd RetoThales
+cd "4. Dashboard"
 streamlit run app_streamlit.py
 ```
 
-> **Importante:** Antes de correr, actualiza las rutas en `app_streamlit.py` líneas 29–37.  
+> **Importante:** Antes de correr, actualiza las rutas en `4. Dashboard/app_streamlit.py` líneas 29–37.  
 > Cambia `C:/Users/dansa/OneDrive/Documentos/tec/RetoThales` por la ruta local del proyecto.
 
 ### Notebooks
@@ -250,10 +283,13 @@ Los siguientes archivos **no están en el repositorio** por superar el límite d
 
 | Archivo | Tamaño | Cómo obtenerlo |
 |---|---|---|
-| `carpetasFGJ_acumulado_2025_01.csv` | ~534 MB | [Portal FGJ-CDMX](https://datos.cdmx.gob.mx/dataset/carpetas-de-investigacion-pgj-cdmx) |
-| `carpetasFGJ_reducido_50.csv` | ~267 MB | Generado con el 50% del archivo anterior |
-| `scores_xgb_all.csv` | ~1.1 GB | Generado ejecutando `Evidencia3_SeriePredictiva_p2.ipynb` |
-| `feat_temp_serie_*.joblib` | ~212 MB | Generado ejecutando `Evidencia3_SeriePredictiva.ipynb` |
+| `2. Clustering/data/carpetasFGJ_acumulado_2025_01.csv` | ~534 MB | [Portal FGJ-CDMX](https://datos.cdmx.gob.mx/dataset/carpetas-de-investigacion-pgj-cdmx) |
+| `4. Dashboard/RetoThales/carpetasFGJ_acumulado_2025_01.csv` | ~534 MB | Mismo origen — copia para el dashboard |
+| `4. Dashboard/RetoThales/carpetasFGJ_reducido_50.csv` | ~267 MB | Generado como muestra 50% del archivo anterior |
+| `3. Predicciones/exports_xgb_full/scores_xgb_por_celda.csv` | ~1.1 GB | Generado ejecutando `Evidencia3_SeriePredictiva_p2.ipynb` |
+| `4. Dashboard/RetoThales/data/xgboost/scores_xgb_all.csv` | ~1.1 GB | Misma fuente — copia para el dashboard |
+| `3. Predicciones/results/features_temporal_series/feat_temp_serie__N3_Dds_v1.joblib` | ~212 MB | Generado ejecutando `Evidencia3_SeriePredictiva.ipynb` |
+| `1. EDA/EDA_Robos_Transuentes.ipynb` | 86 MB | Limpiar outputs: `jupyter nbconvert --ClearOutputPreprocessor.enabled=True --to notebook --inplace "EDA_Robos_Transuentes.ipynb"` |
 
 ---
 
