@@ -1,0 +1,99 @@
+# =============================================
+# Entornos virtuales
+# =============================================
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# =============================================
+# Python cache
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# =============================================
+# macOS
+# =============================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# =============================================
+# Jupyter
+# =============================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# =============================================
+# Notebooks con outputs embebidos (>80 MB)
+# Limpiar outputs antes de subir:
+#   jupyter nbconvert --ClearOutputPreprocessor.enabled=True --to notebook <file>
+# =============================================
+EDA_Robos_Transuentes (1).ipynb
+EDA_Robos_Transuentes.ipynb
+1. EDA/EDA_Robos_Transuentes.ipynb
+RetoThales/EDA_Robos_Transuentes.ipynb
+4. Dashboard/EDA_Robos_Transuentes.ipynb
+
+# =============================================
+# Archivos de datos GRANDES (>100 MB)
+# GitHub rechaza archivos >100 MB
+# =============================================
+
+# Dataset crudo FGJ-CDMX (~534 MB)
+carpetasFGJ_acumulado_2025_01.csv
+**/carpetasFGJ_acumulado_2025_01.csv
+
+# Muestra 50% del crudo (~267 MB)
+carpetasFGJ_reducido_50.csv
+**/carpetasFGJ_reducido_50.csv
+
+# Predicciones XGBoost completas (~1.1 GB)
+scores_xgb_all.csv
+**/scores_xgb_all.csv
+exports_xgb_full/
+**/exports_xgb_full/
+scores_xgb_por_celda.csv
+**/scores_xgb_por_celda.csv
+
+# Artefactos serializados grandes de series temporales (~200 MB)
+feat_temp_serie__N3_Dds_v1.joblib
+**/feat_temp_serie__N3_Dds_v1.joblib
+
+# Histórico de delitos para mapa
+# delitos_historicos.csv
+
+# =============================================
+# Credenciales y tokens (por seguridad)
+# =============================================
+*.env
+secrets.py
+config_local.py
+
+# =============================================
+# IDEs
+# =============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =============================================
+# Datos de sesión Claude Code (interno)
+# =============================================
+.claude/
+
+# =============================================
+# Archivos temporales
+# =============================================
+*.tmp
+*.log
+*.bak
